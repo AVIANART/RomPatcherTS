@@ -1,0 +1,9 @@
+RomPatcherTS incorporates ideas and logic from:
+
+- RomPatcher.js by Marc Robledo (MIT)
+  https://github.com/marcrobledo/RomPatcher.js
+
+- LttP Adjuster by Fabio Kubagawa / tcprescott (MIT)
+  https://github.com/tcprescott/LttP-Adjuster
+
+Palette randomization uses @maseya/z3pr (see that package for its license).

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RomPatcherTS Demo</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            line-height: 1.4;
+        }
+        body {
+            max-width: 42rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+        p.lead { color: #444; margin-top: 0; }
+        fieldset {
+            border: 1px solid #ccc;
+            margin: 1rem 0;
+            padding: 0.75rem 1rem;
+        }
+        legend { font-weight: 600; padding: 0 0.25rem; }
+        label {
+            display: grid;
+            gap: 0.25rem;
+            margin: 0.5rem 0;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .row label { flex: 1 1 10rem; }
+        button {
+            margin-top: 0.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+        #status {
+            margin-top: 1rem;
+            white-space: pre-wrap;
+        }
+        #status.error { color: #a40000; }
+        #status.ok { color: #0a5; }
+    </style>
+</head>
+<body>
+    <h1>RomPatcherTS</h1>
+    <p class="lead">Thin demo: patch (IPS/BPS/zip) and/or adjust an ALTTP ROM.</p>
+
+    <fieldset>
+        <legend>Files</legend>
+        <label>
+            ROM (.sfc)
+            <input id="rom" type="file" accept=".sfc,.smc,application/octet-stream" />
+        </label>
+        <label>
+            Patch (optional — IPS/BPS/zip)
+            <input id="patch" type="file" accept=".ips,.bps,.zip,application/octet-stream" />
+        </label>
+        <label>
+            Sprite (optional — .zspr / raw / ROM)
+            <input id="sprite" type="file" accept=".zspr,.sfc,application/octet-stream" />
+        </label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Adjuster</legend>
+        <div class="row">
+            <label>
+                Heart beep
+                <select id="beep">
+                    <option value="normal">normal</option>
+                    <option value="half">half</option>
+                    <option value="quarter">quarter</option>
+                    <option value="double">double</option>
+                    <option value="off">off</option>
+                </select>
+            </label>
+            <label>
+                Heart color
+                <select id="color">
+                    <option value="red">red</option>
+                    <option value="blue">blue</option>
+                    <option value="green">green</option>
+                    <option value="yellow">yellow</option>
+                    <option value="random">random</option>
+                </select>
+            </label>
+            <label>
+                Menu speed
+                <select id="speed">
+                    <option value="normal">normal</option>
+                    <option value="instant">instant</option>
+                    <option value="double">double</option>
+                    <option value="triple">triple</option>
+                    <option value="quadruple">quadruple</option>
+                    <option value="half">half</option>
+                </select>
+            </label>
+        </div>
+        <div class="row">
+            <label>
+                Overworld palettes
+                <select id="owp">
+                    <option value="none">none</option>
+                    <option value="shuffled">shuffled</option>
+                    <option value="blackout">blackout</option>
+                    <option value="grayscale">grayscale</option>
+                    <option value="legacy">legacy</option>
+                    <option value="puke">puke</option>
+                </select>
+            </label>
+            <label>
+                Underworld palettes
+                <select id="uwp">
+                    <option value="none">none</option>
+                    <option value="shuffled">shuffled</option>
+                    <option value="blackout">blackout</option>
+                    <option value="grayscale">grayscale</option>
+                    <option value="legacy">legacy</option>
+                    <option value="puke">puke</option>
+                </select>
+            </label>
+        </div>
+        <label><input id="quickswap" type="checkbox" /> Quickswap</label>
+        <label><input id="music" type="checkbox" checked /> Music</label>
+        <label><input id="doAdjust" type="checkbox" checked /> Apply adjuster settings</label>
+    </fieldset>
+
+    <button id="run" type="button">Apply &amp; download</button>
+    <div id="status"></div>
+
+    <script type="module" src="./main.ts"></script>
+</body>
+</html>

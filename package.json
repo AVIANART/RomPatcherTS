@@ -1,0 +1,38 @@
+{
+    "name": "@avianart/rom-patcher-ts",
+    "version": "0.1.0",
+    "description": "TypeScript ALTTP ROM patcher and adjuster (BPS/IPS), based on LttP Adjuster / RomPatcher.js",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist",
+        "LICENSE",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "typecheck": "tsc -p tsconfig.build.json --noEmit",
+        "demo": "vite --config demo/vite.config.ts",
+        "demo:build": "vite build --config demo/vite.config.ts"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/AVIANART/RomPatcherTS.git"
+    },
+    "license": "MIT",
+    "dependencies": {
+        "@maseya/z3pr": "^1.0.1",
+        "fflate": "^0.8.2"
+    },
+    "devDependencies": {
+        "typescript": "^5.9.3",
+        "vite": "^7.2.4"
+    }
+}
