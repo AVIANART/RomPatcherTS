@@ -73,11 +73,12 @@
             <label>
                 Heart beep
                 <select id="beep">
-                    <option value="normal">normal</option>
+                    <option value="off">off</option>
+                    <option value="quadruple">quadruple</option>
+                    <option value="double">double</option>
+                    <option value="normal" selected>normal</option>
                     <option value="half">half</option>
                     <option value="quarter">quarter</option>
-                    <option value="double">double</option>
-                    <option value="off">off</option>
                 </select>
             </label>
             <label>
@@ -128,6 +129,11 @@
         </div>
         <label><input id="quickswap" type="checkbox" /> Quickswap</label>
         <label><input id="music" type="checkbox" checked /> Music</label>
+        <label><input id="msu1Resume" type="checkbox" checked /> MSU-1 Resume</label>
+        <label><input id="reduceFlashing" type="checkbox" checked /> Reduce Flashing</label>
+        <label><input id="shuffleSfxInstruments" type="checkbox" /> SFX Instrument Shuffle</label>
+        <label><input id="shuffleSongInstruments" type="checkbox" /> Song Instrument Shuffle</label>
+        <label><input id="shuffleSfx" type="checkbox" /> SFX Shuffle (Legacy)</label>
         <label><input id="doAdjust" type="checkbox" checked /> Apply adjuster settings</label>
     </fieldset>
 

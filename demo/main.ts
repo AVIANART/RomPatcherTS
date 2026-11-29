@@ -56,6 +56,11 @@ document.getElementById('run')!.addEventListener('click', async() => {
                 underworldPalettes: selectValue<PaletteShuffleMode>('uwp'),
                 quickswap: (document.getElementById('quickswap') as HTMLInputElement).checked,
                 music: (document.getElementById('music') as HTMLInputElement).checked,
+                msu1Resume: (document.getElementById('msu1Resume') as HTMLInputElement).checked,
+                reduceFlashing: (document.getElementById('reduceFlashing') as HTMLInputElement).checked,
+                shuffleSfxInstruments: (document.getElementById('shuffleSfxInstruments') as HTMLInputElement).checked,
+                shuffleSongInstruments: (document.getElementById('shuffleSongInstruments') as HTMLInputElement).checked,
+                shuffleSfx: (document.getElementById('shuffleSfx') as HTMLInputElement).checked,
             };
             if(spriteFile) {
                 adjust.sprite = ZsprSprite.fromBytes(await spriteFile.arrayBuffer());

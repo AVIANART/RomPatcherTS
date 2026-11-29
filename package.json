@@ -17,7 +17,7 @@
         "README.md"
     ],
     "scripts": {
-        "build": "tsc -p tsconfig.build.json",
+        "build": "tsc -p tsconfig.build.json && node scripts/copy-json.mjs",
         "typecheck": "tsc -p tsconfig.build.json --noEmit",
         "demo": "vite --config demo/vite.config.ts",
         "demo:build": "vite build --config demo/vite.config.ts"

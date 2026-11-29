@@ -19,13 +19,17 @@ import {
     vanillaOwPaletteData2,
     vanillaUwPaletteData,
 } from './vanillaPalettes';
+import { randomizeSfx } from './SfxShuffler';
+import { randomizeSfxInstruments, randomizeSongInstruments } from './InstrumentShuffler';
 
-const BEEP_VALUES: Record<HeartBeepRate, number> = {
+const BEEP_VALUES: Record<Exclude<HeartBeepRate, 'quad'>, number> = {
     off: 0x00,
     half: 0x40,
     quarter: 0x80,
     normal: 0x20,
     double: 0x10,
+    // Half of double — matches avianart-web Quadruple Speed intent.
+    quadruple: 0x08,
 };
 
 const HEART_COLORS: Exclude<HeartColor, 'random'>[] = ['red', 'blue', 'green', 'yellow'];
@@ -49,13 +53,21 @@ export class AlttpAdjuster {
             quickswap = false,
             menuSpeed = 'normal',
             music = true,
+            msu1Resume = true,
+            reduceFlashing = true,
             overworldPalettes = 'none',
             underworldPalettes = 'none',
+            shuffleSfx = false,
+            shuffleSfxInstruments = false,
+            shuffleSongInstruments = false,
+            shuffleSeed,
             sprite = null,
         } = options;
 
         this.applyQuickswap(quickswap);
         this.applyMusic(music);
+        this.applyMsu1Resume(msu1Resume);
+        this.applyReduceFlashing(reduceFlashing);
         this.applyMenuSpeed(menuSpeed);
         this.applyHeartBeep(heartBeep);
         this.applyHeartColor(heartColor);
@@ -64,6 +76,18 @@ export class AlttpAdjuster {
         }
         this.applyVanillaPalettes();
         this.applyPaletteShuffle(underworldPalettes, overworldPalettes);
+
+        const seed = shuffleSeed ?? (Date.now() >>> 0);
+        if(shuffleSfx) {
+            randomizeSfx(this.rom, seed);
+        }
+        if(shuffleSfxInstruments) {
+            randomizeSfxInstruments(this.rom, seed ^ 0x51f51f51);
+        }
+        if(shuffleSongInstruments) {
+            randomizeSongInstruments(this.rom, seed ^ 0xa5a5a5a5);
+        }
+
         writeSnesChecksum(this.rom);
         return this.rom;
     }
@@ -106,11 +130,21 @@ export class AlttpAdjuster {
     }
 
     private applyHeartBeep(rate: HeartBeepRate): void {
-        const value = BEEP_VALUES[rate];
+        const normalized = rate === 'quad' ? 'quadruple' : rate;
+        const value = BEEP_VALUES[normalized];
         if(value === undefined) {
             throw new Error(`Invalid heart beep rate: ${rate}`);
         }
         this.rom.seekWriteU8(0x180033, value);
+    }
+
+    private applyMsu1Resume(enabled: boolean): void {
+        this.rom.seekWriteU8(0x18021D, enabled ? 0x08 : 0x00);
+        this.rom.seekWriteU8(0x18021E, enabled ? 0x07 : 0x00);
+    }
+
+    private applyReduceFlashing(enabled: boolean): void {
+        this.rom.seekWriteU8(0x18017F, enabled ? 0x01 : 0x00);
     }
 
     /**

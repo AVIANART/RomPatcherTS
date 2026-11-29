@@ -28,3 +28,8 @@ export type {
     MenuSpeed,
     PaletteShuffleMode,
 } from './alttp/AdjusterOptions';
+export { randomizeSfx } from './alttp/SfxShuffler';
+export {
+    randomizeSfxInstruments,
+    randomizeSongInstruments,
+} from './alttp/InstrumentShuffler';
